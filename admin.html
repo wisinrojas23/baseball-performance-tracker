@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BPT | Admin Control Center</title>
+
+    <meta name="description" content="Baseball Performance Tracker administration and monitoring center">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        #adminApp {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 20px;
+            color: #f5f5f5;
+        }
+
+        #adminApp header {
+            background: #172033;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        #adminApp header h1 {
+            margin: 0 0 8px;
+        }
+
+        #adminLogin,
+        #adminDashboard {
+            background: #172033;
+            padding: 25px;
+            border-radius: 14px;
+        }
+
+        #adminApp input {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+            padding: 13px;
+            margin: 12px 0;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            background: #0f172a;
+            color: white;
+        }
+
+        #adminApp button {
+            padding: 11px 16px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        #adminApp button:hover {
+            background: #1d4ed8;
+        }
+
+        #adminApp nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 25px 0;
+        }
+
+        #adminContent {
+            min-height: 220px;
+            padding: 25px;
+            background: #0f172a;
+            border-radius: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        #adminContent h2 {
+            margin-top: 0;
+        }
+
+        #adminContent .admin-stat {
+            background: #172033;
+            border: 1px solid #334155;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 10px;
+        }
+
+        #adminContent .admin-stat strong {
+            color: #93c5fd;
+        }
+
+        #adminLogoutButton {
+            margin-top: 20px;
+            background: #dc2626;
+        }
+
+        #adminLogoutButton:hover {
+            background: #b91c1c;
+        }
+
+        #adminApp [hidden] {
+            display: none !important;
+        }
+
+        .admin-subtitle {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            #adminApp {
+                padding: 10px;
+                margin: 10px auto;
+            }
+
+            #adminDashboard,
+            #adminLogin {
+                padding: 15px;
+            }
+
+            #adminApp nav button {
+                flex: 1 1 40%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main id="adminApp">
+
+    <!-- HEADER -->
+    <header>
+        <h1>BPT Admin Control Center</h1>
+        <p>Baseball Performance Tracker</p>
+        <p class="admin-subtitle">
+            Application Administration & Monitoring
+        </p>
+    </header>
+
+    <!-- ADMIN LOGIN -->
+    <section id="adminLogin">
+
+        <h2>Administrator Access</h2>
+
+        <p>Inicia sesión con tu cuenta de administrador.</p>
+
+        <form id="adminLoginForm">
+
+            <input
+                id="adminEmail"
+                type="email"
+                placeholder="Email"
+                autocomplete="username"
+                required
+            >
+
+            <input
+                id="adminPassword"
+                type="password"
+                placeholder="Password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button id="adminLoginButton" type="submit">
+                Sign In
+            </button>
+
+        </form>
+
+        <p id="adminMessage" role="status" aria-live="polite"></p>
+
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="adminDashboard" hidden>
+
+        <h2>Control Center</h2>
+
+        <p>
+            Administrator access verified.
+        </p>
+
+        <p class="admin-subtitle">
+            Manage and monitor Baseball Performance Tracker.
+        </p>
+
+        <!-- NAVIGATION -->
+        <nav aria-label="Admin navigation">
+
+            <button type="button" data-panel="overview">
+                Overview
+            </button>
+
+            <button type="button" data-panel="users">
+                Users
+            </button>
+
+            <button type="button" data-panel="database">
+                Database
+            </button>
+
+            <button type="button" data-panel="security">
+                Security
+            </button>
+
+            <button type="button" data-panel="deployments">
+                Deployments
+            </button>
+
+            <button type="button" data-panel="github">
+                GitHub
+            </button>
+
+            <button type="button" data-panel="logs">
+                Logs
+            </button>
+
+            <button type="button" data-panel="monitoring">
+                Monitoring
+            </button>
+
+        </nav>
+
+        <!-- DYNAMIC ADMIN CONTENT -->
+        <div
+            id="adminContent"
+            aria-live="polite"
+            aria-busy="false"
+        >
+
+            <h2>Overview</h2>
+
+            <p>
+                Select a section to monitor your application.
+            </p>
+
+        </div>
+
+        <!-- LOGOUT -->
+        <button
+            id="adminLogoutButton"
+            type="button"
+        >
+            Sign Out
+        </button>
+
+    </section>
+
+</main>
+
+<script type="module" src="admin.js"></script>
+
+</body>
+</html>
