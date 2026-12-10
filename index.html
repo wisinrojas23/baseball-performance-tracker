@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baseball Performance Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- AUTHENTICATION -->
+    <section id="authSection" class="auth-screen">
+        <div class="auth-card">
+            <h1>⚾ Baseball Tracker</h1>
+            <p>Track your performance. Improve your game.</p>
+
+            <h2>Player Login</h2>
+
+            <input type="email" id="email" placeholder="Email address">
+            <input type="password" id="password" placeholder="Password">
+
+            <button onclick="signUp()">Create Account</button>
+            <button onclick="signIn()">Log In</button>
+
+            <p id="authMessage"></p>
+        </div>
+    </section>
+
+    <!-- PLAYER APPLICATION -->
+    <section id="playerSection" style="display: none;">
+
+        <div class="app-layout">
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <h2>⚾ BPT</h2>
+                <p class="sidebar-subtitle">PLAYER PLATFORM</p>
+
+                <nav>
+                    <a href="#dashboard">▦ Dashboard</a>
+                    <a href="#development">⚡ Pitching Development</a>
+                    <a href="#mechanics">⚾ Pitching Mechanics</a>
+                    <a href="#profile">♙ Player Profile</a>
+                    <a href="#goals">◎ Goals</a>
+                    <a href="#training">⚾ Training</a>
+                    <a href="#historySection">◷ History</a>
+                </nav>
+
+                <div class="sidebar-bottom">
+                    <p>BASEBALL PERFORMANCE</p>
+                    <button onclick="signOut()">Log Out</button>
+                </div>
+            </aside>
+
+            <main class="main-content">
+
+                <!-- TOPBAR -->
+                <header class="topbar">
+                    <div>
+                        <p class="eyebrow">PLAYER WORKSPACE</p>
+                        <h1>Performance Dashboard</h1>
+                    </div>
+                    <p id="userEmail"></p>
+                </header>
+
+                <!-- DASHBOARD -->
+                <section id="dashboard">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">OVERVIEW</p>
+                            <h2>Player Statistics</h2>
+                        </div>
+                    </div>
+
+                    <div class="dashboard">
+
+                        <div class="stat-card featured">
+                            <h3>Personal Best</h3>
+                            <p id="personalBest">Personal Best: 0 MPH</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <h3>Best Training</h3>
+                            <p id="bestTraining">Best Training: 0 MPH</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <h3>Average Velocity</h3>
+                            <p id="averageVelocity">Average Velocity: 0 MPH</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <h3>Velocity Progress</h3>
+                            <p id="progress">Progress: 0 MPH</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <h3>Total Pitches</h3>
+                            <p id="totalPitches">Total Pitches: 0</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <h3>Weekly Pitches</h3>
+                            <p id="weeklyPitches">Weekly Pitches: 0</p>
+                        </div>
+
+                    </div>
+
+                    <!-- WEEKLY STATISTICS -->
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">WEEKLY PERFORMANCE</p>
+                            <h2>Weekly Statistics</h2>
+                        </div>
+                    </div>
+
+                    <div class="dashboard">
+
+                        <div class="stat-card">
+                            <h3>Best Weekly Velocity</h3>
+                            <p id="weeklyBest">0 MPH</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <h3>Weekly Average Velocity</h3>
+                            <p id="weeklyAverage">0 MPH</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <h3>Training Sessions</h3>
+                            <p id="weeklySessions">0</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <h3>Weekly Improvement</h3>
+                            <p id="weeklyImprovement">0 MPH</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- PITCHING DEVELOPMENT / VELOCITY ROADMAP -->
+                <section id="development" class="content-panel">
+
+                    <p class="eyebrow">VELOCITY ROADMAP</p>
+                    <h2>Pitching Development</h2>
+
+                    <div class="dashboard">
+
+                        <div class="stat-card featured">
+                            <h3>Current Velocity</h3>
+                            <p id="developmentCurrent">0 MPH</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <h3>Next Milestone</h3>
+                            <p id="developmentNext">90 MPH</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <h3>Target Velocity</h3>
+                            <p id="developmentTarget">95 MPH</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <h3>Ultimate Goal</h3>
+                            <p id="developmentUltimate">100 MPH</p>
+                        </div>
+
+                    </div>
+
+                    <!-- PROGRESS TO 100 MPH -->
+                    <h3>Progress Toward 100 MPH</h3>
+
+                    <div class="goal-progress-container">
+                        <div id="developmentProgressBar"></div>
+                    </div>
+
+                    <p id="developmentPercentage">0% completed</p>
+
+                    <p id="developmentRemaining">
+                        100 MPH remaining to reach 100 MPH.
+                    </p>
+
+                    <!-- VELOCITY MILESTONES -->
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">VELOCITY MILESTONES</p>
+                            <h3>Your Roadmap</h3>
+                        </div>
+                    </div>
+
+                    <div class="dashboard">
+
+                        <div class="stat-card" id="milestone90">
+                            <h3>First Milestone</h3>
+                            <p>90 MPH</p>
+                            <p id="milestone90Status">Next Step</p>
+                        </div>
+
+                        <div class="stat-card" id="milestone95">
+                            <h3>Second Milestone</h3>
+                            <p>95 MPH</p>
+                            <p id="milestone95Status">Main Target</p>
+                        </div>
+
+                        <div class="stat-card" id="milestone100">
+                            <h3>Final Milestone</h3>
+                            <p>100 MPH</p>
+                            <p id="milestone100Status">Ultimate Goal</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- PITCHING MECHANICS ANALYSIS -->
+                <section id="mechanics" class="content-panel">
+
+                    <p class="eyebrow">PITCHER DEVELOPMENT</p>
+                    <h2>Pitching Mechanics Analysis</h2>
+
+                    <p>Evaluate your pitching mechanics from 1 (Needs Work) to 5 (Excellent).</p>
+
+                    <div class="mechanics-grid">
+
+                        <div class="mechanics-item">
+                            <label for="armAction">Arm Action</label>
+                            <select id="armAction">
+                                <option value="0">Select rating</option>
+                                <option value="1">1 - Needs Work</option>
+                                <option value="2">2 - Below Average</option>
+                                <option value="3">3 - Average</option>
+                                <option value="4">4 - Good</option>
+                                <option value="5">5 - Excellent</option>
+                            </select>
+                        </div>
+
+                        <div class="mechanics-item">
+                            <label for="strideLength">Stride Length</label>
+                            <select id="strideLength">
+                                <option value="0">Select rating</option>
+                                <option value="1">1 - Needs Work</option>
+                                <option value="2">2 - Below Average</option>
+                                <option value="3">3 - Average</option>
+                                <option value="4">4 - Good</option>
+                                <option value="5">5 - Excellent</option>
+                            </select>
+                        </div>
+
+                        <div class="mechanics-item">
+                            <label for="frontLeg">Front Leg Stability</label>
+                            <select id="frontLeg">
+                                <option value="0">Select rating</option>
+                                <option value="1">1 - Needs Work</option>
+                                <option value="2">2 - Below Average</option>
+                                <option value="3">3 - Average</option>
+                                <option value="4">4 - Good</option>
+                                <option value="5">5 - Excellent</option>
+                            </select>
+                        </div>
+
+                        <div class="mechanics-item">
+                            <label for="hipShoulder">Hip-Shoulder Separation</label>
+                            <select id="hipShoulder">
+                                <option value="0">Select rating</option>
+                                <option value="1">1 - Needs Work</option>
+                                <option value="2">2 - Below Average</option>
+                                <option value="3">3 - Average</option>
+                                <option value="4">4 - Good</option>
+                                <option value="5">5 - Excellent</option>
+                            </select>
+                        </div>
+
+                        <div class="mechanics-item">
+                            <label for="followThrough">Follow Through</label>
+                            <select id="followThrough">
+                                <option value="0">Select rating</option>
+                                <option value="1">1 - Needs Work</option>
+                                <option value="2">2 - Below Average</option>
+                                <option value="3">3 - Average</option>
+                                <option value="4">4 - Good</option>
+                                <option value="5">5 - Excellent</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <h3>Mechanics Score</h3>
+                    <p id="mechanicsScore">Not evaluated yet</p>
+
+                    <button onclick="calculateMechanics()">Calculate Mechanics Score</button>
+
+                    <h3>Notes</h3>
+                    <textarea id="mechanicsNotes"
+                        placeholder="Write down what you need to improve..."
+                        rows="4"></textarea>
+
+                    <p id="mechanicsMessage"></p>
+
+                </section>
+
+                <!-- VELOCITY CHART -->
+                <section class="content-panel chart-panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">PERFORMANCE ANALYTICS</p>
+                            <h2>Velocity Development</h2>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="velocityChart"></canvas>
+                    </div>
+
+                </section>
+
+                <!-- PLAYER PROFILE -->
+                <section id="profile" class="content-panel">
+
+                    <p class="eyebrow">PLAYER INFORMATION</p>
+                    <h2>Player Profile</h2>
+
+                    <div class="form-grid">
+
+                        <input type="text" id="playerName" placeholder="Player Name">
+
+                        <select id="playerPosition">
+                            <option value="">Select Position</option>
+                            <option value="Pitcher">Pitcher</option>
+                            <option value="Catcher">Catcher</option>
+                            <option value="Infielder">Infielder</option>
+                            <option value="Outfielder">Outfielder</option>
+                        </select>
+
+                        <select id="playerThrows">
+                            <option value="">Throws</option>
+                            <option value="Right">Right</option>
+                            <option value="Left">Left</option>
+                        </select>
+
+                        <input type="text" id="playerHeight" placeholder="Height (e.g. 6'0)">
+                        <input type="number" id="playerWeight" placeholder="Weight (lbs)">
+                        <input type="text" id="playerTeam" placeholder="Team">
+                        <input type="number" id="graduationYear" placeholder="Graduation Year">
+
+                    </div>
+
+                    <button onclick="saveProfile()">Save Profile</button>
+                    <p id="profileMessage"></p>
+
+                </section>
+
+                <!-- PITCHING GOALS -->
+                <section id="goals" class="content-panel">
+
+                    <p class="eyebrow">YOUR TARGETS</p>
+                    <h2>Pitching Goals</h2>
+
+                    <h3>Velocity Goal</h3>
+
+                    <p id="currentVelocity">Current Best: 0 MPH</p>
+
+                    <input type="number" id="velocityGoal"
+                        placeholder="Enter your goal (MPH)" min="1">
+
+                    <button onclick="saveGoal()">Save Goal</button>
+
+                    <div class="goal-progress-container">
+                        <div id="goalProgressBar"></div>
+                    </div>
+
+                    <p id="goalPercentage">0% completed</p>
+                    <p id="goalProgress">Set your pitching goal!</p>
+
+                </section>
+
+                <!-- PITCH ANALYSIS -->
+                <section class="content-panel">
+
+                    <p class="eyebrow">PITCH ANALYSIS</p>
+                    <h2>Average Pitching Velocity</h2>
+
+                    <div class="form-grid">
+                        <input type="number" id="pitch1" placeholder="First velocity">
+                        <input type="number" id="pitch2" placeholder="Second velocity">
+                        <input type="number" id="pitch3" placeholder="Third velocity">
+                    </div>
+
+                    <button onclick="calculateAverage()">Calculate Average</button>
+                    <p id="result"></p>
+
+                </section>
+
+                <!-- TRAINING -->
+                <section id="training" class="content-panel">
+
+                    <p class="eyebrow">WORKOUT TRACKING</p>
+                    <h2>New Training Session</h2>
+
+                    <div class="form-grid">
+                        <input type="date" id="trainingDate">
+                        <input type="number" id="pitches" placeholder="Number of pitches">
+                        <input type="number" id="trainingVelocity" placeholder="Top velocity (MPH)">
+                    </div>
+
+                    <button onclick="saveTraining()">Save Training</button>
+                    <p id="savedMessage"></p>
+
+                    <div id="editForm" style="display: none;">
+
+                        <h3>Edit Training</h3>
+
+                        <input type="date" id="editDate">
+                        <input type="number" id="editPitches" placeholder="Number of pitches">
+                        <input type="number" id="editVelocity" placeholder="Top velocity (MPH)">
+
+                        <button onclick="updateTraining()">Update Training</button>
+                        <button onclick="cancelEdit()">Cancel</button>
+
+                    </div>
+
+                </section>
+
+                <!-- TRAINING HISTORY -->
+                <section id="historySection" class="content-panel">
+
+                    <p class="eyebrow">PAST WORKOUTS</p>
+                    <h2>Training History</h2>
+
+                    <ul id="history"></ul>
+
+                </section>
+
+                <!-- FOOTER -->
+                <footer>
+                    Baseball Performance Tracker · Player Development
+                </footer>
+
+            </main>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>

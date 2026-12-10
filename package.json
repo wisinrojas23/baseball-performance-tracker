@@ -1,0 +1,16 @@
+
+{
+  "name": "baseballtracker",
+  "version": "1.0.0",
+  "description": "Baseball Performance Tracker",
+  "type": "module",
+  "scripts": {
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}
