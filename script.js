@@ -106,9 +106,25 @@ async function loadUser(user) {
     if (!user) return;
 
     currentUser = user;
+    window.isAdmin = false;
+
+    const { data: adminRecord, error: adminError } = await supabase
+        .from("admin_users")
+        .select("user_id")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+    if (adminError) {
+        console.error("Admin permission check failed:", adminError.message);
+    } else {
+        window.isAdmin = !!adminRecord;
+    }
+
+    console.log("Admin access:", window.isAdmin);
 
     document.getElementById("authSection").style.display = "none";
     document.getElementById("playerSection").style.display = "block";
+
     document.getElementById("userEmail").textContent =
         "Logged in as: " + user.email;
 
